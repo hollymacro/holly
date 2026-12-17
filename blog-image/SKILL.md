@@ -37,4 +37,17 @@ description: 네이버 블로그 '내일의 테크가 궁금해' 글의 대표�
 2. `prompts/cover.md`, `prompts/body-1.md`, `prompts/body-2.md`를 먼저 쓴다.
 3. `images '<영문 프롬프트>' --out blog-images/{slug}/cover.png` (각각).
 4. `read_file`로 검수 → 오류 있으면 재생성.
-5. 사용자에게 3장과 사용처를 한 줄로 안내한다.
+5. 노션 페이지에 글과 함께 이미지 3장을 저장한다(아래).
+6. 사용자에게 3장과 사용처를 한 줄로 안내한다.
+
+## 노션에 글과 함께 저장
+- 원고를 노션 `nblog` 페이지에 저장한 뒤, 같은 페이지에 이미지 3장도 넣는다.
+- 노션 CLI에는 파일 업로드가 없으므로, 이미지를 `hollymacro/holly` 저장소 `blog-images/{slug}/`에 커밋하고 GitHub raw 주소로 image 블록을 만든다.
+- 대표이미지는 `--at start`, 본문 이미지 1·2는 각각 관련 소제목(heading_2) 바로 뒤에 `--after <block id>`로 넣는다.
+
+```bash
+notion blocks append <page> --children '[{"object":"block","type":"image","image":{"type":"external","external":{"url":"https://raw.githubusercontent.com/hollymacro/holly/main/blog-images/{slug}/cover.png"}}}]' --at start --write-request-summary '원고에 대표이미지를 함께 저장'
+```
+
+- 넣은 뒤 `notion blocks list <page>`로 image 블록과 위치를 확인한다.
+- 같은 페이지에 같은 이미지가 이미 있으면 다시 넣지 않는다.
